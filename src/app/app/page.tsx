@@ -1,3 +1,4 @@
+import { MoveUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ const description =
   "TensorUSD (TUSDT) minting, vaults, auctions, and liquidations are temporarily paused. Follow our community channels for the latest updates.";
 
 const taoHoldAddress = "5GrkdbkSiMYsWyrWebSAebDzngA1trvUbApWc6bkwTs8wMnT";
+const returnPaymentUrl = "https://taostats.io/extrinsic/9664180-0009";
 
 const payouts = [
   {
@@ -202,6 +204,12 @@ export default function PausedPage() {
                     >
                       TAO Payout
                     </th>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 text-right font-medium"
+                    >
+                      Return Payment
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/5 font-mono">
@@ -215,6 +223,17 @@ export default function PausedPage() {
                       </td>
                       <td className="whitespace-nowrap px-4 py-3 text-right text-xs text-white sm:text-sm">
                         {payout.amount}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3 text-right text-xs sm:text-sm">
+                        <a
+                          href={returnPaymentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-white/70 underline underline-offset-4 transition-colors hover:text-white"
+                        >
+                          Taostats
+                          <MoveUpRight size={14} />
+                        </a>
                       </td>
                     </tr>
                   ))}
